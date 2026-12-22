@@ -1,7 +1,7 @@
 # Soundscape: A Journey Through the Sound of Music
 
 IT 110 - Web Systems and Technologies, Final Project
-Group: [Group name] | Members: [Names] | Section: [Section]
+Group: DAL | Members: Bonotan, Lex | Toriser, Dhea | Tajora, Althea| Section: CSIJ1
 
 Soundscape is a single-page application that tells the story of popular music in four chapters (Roots, Rock & Soul, The Electric Age, The Sound of Now) using the free [Deezer API](https://developers.deezer.com/api). Visitors can browse artists by genre and play 30-second previews. Signed-in users can keep a personal list of favorite artists with ratings and notes.
 
