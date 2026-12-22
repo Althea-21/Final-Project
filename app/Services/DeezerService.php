@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Throwable;
 
+
+
 /**
  * Deezer public API client.
  * Lookup order: fresh cache -> live API -> offline fallback file -> empty result.
@@ -60,6 +62,24 @@ class DeezerService
         $a = $results->first(fn ($r) => strcasecmp($r['name'], $name) === 0) ?? $results->first();
 
         return $a ? ['id' => $a['id'], 'name' => $a['name'], 'picture' => $a['picture_big'] ?? null] : null;
+    }
+
+        public function topTracks(int $artistId, int $limit = 5): array
+    {
+        try {
+            $json = $this->get("artist/{$artistId}/top", ['limit' => $limit], 'artist-top');
+        } catch (Throwable) {
+            return [];
+        }
+
+        return collect($json['data'] ?? [])->map(fn ($t) => [
+            'id'       => $t['id'],
+            'title'    => $t['title'],
+            'preview'  => $t['preview'] ?? null,
+            'duration' => $t['duration'] ?? null,
+            'album'    => $t['album']['title'] ?? null,
+            'cover'    => $t['album']['cover_medium'] ?? null,
+        ])->values()->all();
     }
 
     /** 'ok' | 'missing' (removed from Deezer) | 'unknown' (API down, no fallback) */

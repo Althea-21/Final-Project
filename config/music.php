@@ -7,7 +7,7 @@ return [
     // while staying far below Deezer's rate limit (~50 requests / 5 s).
     // Artist profiles rarely change, so 24h.
     'cache_ttl' => [
-        'default'       => 21600,
+        'artist-top'    => 600,
         'genre-artists' => 21600,
         'artist-top'    => 21600,
         'artist'        => 86400,
